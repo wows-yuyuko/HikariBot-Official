@@ -13,13 +13,18 @@ _proxy = None
 if driver.config.proxy_on:
     _proxy = driver.config.proxy
 
+# 输出图片格式：jpeg / png / webp，默认 jpeg（core 只认 jpeg，jpg 归一化过去）
+_image_type = str(getattr(driver.config, 'image_type', 'jpeg') or 'jpeg').strip().lower()
+if _image_type == 'jpg':
+    _image_type = 'jpeg'
+
 set_hikari_config(
     use_broswer=driver.config.htmlrender_browser,
     http2=driver.config.http2,
     proxy=_proxy,
     token=driver.config.api_token,
     game_path=str(get_cache_file()),
-    image_type='webp',
+    image_type=_image_type,
     Authorization=plugin_config.bot_authorization,
     save_template_html=False
 )
